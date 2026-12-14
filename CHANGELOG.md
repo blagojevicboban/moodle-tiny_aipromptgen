@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.0] - 2026-12-14
+### Added
+- Saved prompts: every prompt sent to an AI provider is kept with its response (50 per course, 90 days by default). A panel on the prompt page reuses a prompt, shows its response or deletes it; only the teacher who sent it can see it.
+- The form remembers the age, class type, lesson count and duration, language, purpose and audience used last in each course.
+- Admin settings to turn the history off and to set how many days prompts are kept; a scheduled task deletes the expired ones.
+- Privacy API: export and deletion of the saved prompts and the remembered values. PHPUnit tests for all of it.
+
 ## [2.2.0] - 2026-12-14
 ### Added
 - Five quick templates: assessment rubric, differentiated activities, formative check, homework tasks, project brief.

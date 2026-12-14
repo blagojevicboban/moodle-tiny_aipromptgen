@@ -75,6 +75,12 @@ $PAGE->set_pagelayout('popup'); // Use popup layout for cleaner interface.
 
 // Initialize JS.
 $PAGE->requires->js_call_amd('tiny_aipromptgen/ui', 'init');
+$historyenabled = \tiny_aipromptgen\history::enabled();
+if ($historyenabled) {
+    $ajaxurl = (new moodle_url('/lib/editor/tiny/plugins/aipromptgen/ajax.php'))->out(false);
+    $PAGE->requires->js_call_amd('tiny_aipromptgen/history', 'init', [$ajaxurl, $courseid, sesskey()]);
+    $PAGE->requires->js_call_amd('tiny_aipromptgen/remember', 'init', [$ajaxurl, $courseid, sesskey()]);
+}
 
 // Fetch Data.
 $course = get_course($courseid);
@@ -101,6 +107,8 @@ if (!empty($lesson)) {
     $initialdata['lesson'] = $lesson;
 }
 
+// Values the teacher used last in this course; the topic and lesson from the editor win.
+$initialdata = $initialdata + \tiny_aipromptgen\history::get_remembered($courseid);
 $mform->set_data($initialdata);
 
 // Handle Form Submission.
@@ -207,6 +215,7 @@ $tmpldata = [
     'providersavailable' => $providersavailable,
 
     'airesponse_initial' => $airesponse,
+    'historyenabled' => $historyenabled,
 ];
 
 echo $OUTPUT->render_from_template('tiny_aipromptgen/prompt_page', $tmpldata);

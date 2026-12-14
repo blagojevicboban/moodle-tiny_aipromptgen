@@ -108,9 +108,14 @@ core_php_time_limit::raise(0);
 $client = new \tiny_aipromptgen\ai_client();
 $client->set_context(context_course::instance($courseid));
 tiny_aipromptgen_send_event(get_string('status_started', 'tiny_aipromptgen'), 'start');
-$error = $client->stream_request($provider, $rawprompt, function (string $text): void {
+$collected = '';
+$error = $client->stream_request($provider, $rawprompt, function (string $text) use (&$collected): void {
+    $collected .= $text;
     tiny_aipromptgen_send_event($text, 'chunk');
 });
+if ($error === null) {
+    \tiny_aipromptgen\history::add($courseid, $provider, $rawprompt, $collected);
+}
 if ($error !== null) {
     tiny_aipromptgen_send_event($error, 'error');
 }
