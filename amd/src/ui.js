@@ -410,8 +410,6 @@ define(['core/str'], function(Str) {
                         setTimeout(function() {
                             status.style.display = 'none';
                         }, 2000);
-                    } else {
-                        window.console.log(msg);
                     }
                 };
 

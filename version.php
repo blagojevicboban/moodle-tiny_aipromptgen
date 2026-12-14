@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'tiny_aipromptgen';
-$plugin->version   = 2026110101;
-$plugin->release   = '2.0.0';
+$plugin->version   = 2026121400;
+$plugin->release   = '2.0.1';
 $plugin->maturity = MATURITY_STABLE;
 $plugin->requires = 2022112800; // Moodle 4.1+ (TinyMCE plugins).
 $plugin->supported = [401, 503];

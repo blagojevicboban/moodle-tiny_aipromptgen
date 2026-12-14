@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.0.1] - 2026-12-14
+### Added
+- Serbian translations (sr_lt and sr_cr) for every string.
+
+### Fixed
+- Markdown: a closing emphasis marker followed by a space (`*italic* here`) is no longer turned into a list item.
+- The copy status no longer writes to the browser console.
+
 ## [2.0.0] - 2026-11-01
 ### Security
 - **XSS in Markdown rendering**: Links and images in AI responses accept only `http(s)` (and `mailto:` for links) URLs,
