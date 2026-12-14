@@ -113,6 +113,7 @@ $rawprompt = optional_param('ai4t_generated', '', PARAM_RAW);
 $provider = optional_param('sendto', '', PARAM_TEXT);
 
 $client = new ai_client();
+$client->set_context($context);
 if (!empty($provider) && !empty($rawprompt) && confirm_sesskey()) {
     $generatedprompt = $rawprompt;
     if (in_array($provider, ai_client::PROVIDERS)) {
@@ -134,8 +135,11 @@ $providernames = [
     'deepseek' => 'DeepSeek',
     'custom' => get_string('provider_custom', 'tiny_aipromptgen'),
     'ollama' => 'Ollama',
+    'coreai' => get_string('provider_coreai', 'tiny_aipromptgen'),
 ];
 $provideroptions = [];
+// Preselect Moodle AI when it is set up and no provider key is configured, otherwise OpenAI.
+$defaultprovider = ($client->is_configured('coreai') && !$client->is_configured('openai')) ? 'coreai' : 'openai';
 $providersavailable = false;
 foreach (ai_client::PROVIDERS as $name) {
     $configured = $client->is_configured($name);
@@ -144,7 +148,7 @@ foreach (ai_client::PROVIDERS as $name) {
         'value' => $name,
         'label' => $configured ? $providernames[$name] :
             get_string('provider_notconfigured', 'tiny_aipromptgen', $providernames[$name]),
-        'selected' => $name === 'openai',
+        'selected' => $name === $defaultprovider,
     ];
 }
 

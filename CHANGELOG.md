@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.1.0] - 2026-12-14
+### Added
+- **Moodle AI provider**: prompts can be sent through the Moodle AI subsystem (Moodle 4.5+), so the administrator sets up the AI provider once in Site administration. Needs the Moodle AI usage policy to be accepted by the user. The answer is not streamed.
+- PHPUnit tests for the provider.
+
 ## [2.0.1] - 2026-12-14
 ### Added
 - Serbian translations (sr_lt and sr_cr) for every string.

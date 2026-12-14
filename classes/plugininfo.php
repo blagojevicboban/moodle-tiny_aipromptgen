@@ -82,6 +82,7 @@ class plugininfo extends plugin implements plugin_with_buttons, plugin_with_conf
             'claude'   => 'Claude',
             'deepseek' => 'DeepSeek',
             'ollama'   => 'Ollama',
+            'coreai'   => 'Moodle AI',
             'custom'   => 'Custom API',
         ];
 
@@ -91,6 +92,7 @@ class plugininfo extends plugin implements plugin_with_buttons, plugin_with_conf
             'claude'   => get_config('tiny_aipromptgen', 'claude_model') ?: 'claude-3-5-sonnet-20240620',
             'deepseek' => get_config('tiny_aipromptgen', 'deepseek_model') ?: 'deepseek-chat',
             'ollama'   => get_config('tiny_aipromptgen', 'ollama_model') ?: 'llama3',
+            'coreai'   => '',
             'custom'   => get_config('tiny_aipromptgen', 'custom_model') ?: 'custom',
         ];
 
