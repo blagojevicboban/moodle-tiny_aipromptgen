@@ -35,10 +35,13 @@ if ($ADMIN->fulltree) {
     ));
 
     // Predefined templates (JSON).
-    $settings->add(new admin_setting_configtextarea(
+    $settings->add(new \tiny_aipromptgen\admin_setting_templates(
         'tiny_aipromptgen/templates',
         get_string('setting_templates', 'tiny_aipromptgen'),
-        get_string('setting_templates_desc', 'tiny_aipromptgen'),
+        get_string('setting_templates_desc', 'tiny_aipromptgen') . '<br><br>' . html_writer::link(
+            new moodle_url('/lib/editor/tiny/plugins/aipromptgen/exporttemplates.php'),
+            get_string('setting_templates_export', 'tiny_aipromptgen')
+        ),
         ''
     ));
 

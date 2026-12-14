@@ -440,7 +440,9 @@ class helper {
 
         // Default templates if none configured.
         $templates = [];
-        foreach (['bloom', 'lessonplan', 'socratic', 'summary'] as $name) {
+        $names = ['bloom', 'lessonplan', 'socratic', 'summary', 'rubric', 'differentiation', 'formative',
+            'homework', 'project'];
+        foreach ($names as $name) {
             $templates[] = (object)[
                 'title' => get_string('template_' . $name . '_title', 'tiny_aipromptgen'),
                 'prompt' => get_string('template_' . $name . '_prompt', 'tiny_aipromptgen'),

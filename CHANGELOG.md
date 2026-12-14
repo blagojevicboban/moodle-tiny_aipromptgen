@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.2.0] - 2026-12-14
+### Added
+- Five quick templates: assessment rubric, differentiated activities, formative check, homework tasks, project brief.
+- The templates setting is validated when saved (JSON array of objects with "title" and "prompt"), and a link downloads the templates in use as JSON.
+- PHPUnit tests for templates, and Node tests for the Markdown helpers (run in CI).
+
 ## [2.1.0] - 2026-12-14
 ### Added
 - **Moodle AI provider**: prompts can be sent through the Moodle AI subsystem (Moodle 4.5+), so the administrator sets up the AI provider once in Site administration. Needs the Moodle AI usage policy to be accepted by the user. The answer is not streamed.

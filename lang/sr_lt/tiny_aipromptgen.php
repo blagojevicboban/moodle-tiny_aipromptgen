@@ -236,6 +236,8 @@ $string['setting_templates_desc'] = 'JSON niz šablona. Svaki šablon treba da b
     "prompt": "Write a 5E lesson plan for {subject}.\\n\\nTopic: {topic}\\nOutcomes: {outcomes}"
   }
 ]</pre>';
+$string['setting_templates_export'] = 'Preuzmi šablone koji se trenutno koriste kao JSON (izmeni ih i nalepi rezultat iznad)';
+$string['setting_templates_invalid'] = 'Šabloni moraju biti JSON niz objekata od kojih svaki ima "title" i "prompt", na primer [{"title": "Glossary", "prompt": "..."}]. Problem: {$a}';
 $string['status_connecting'] = 'Povezivanje...';
 $string['status_copiedclipboard'] = 'Kopirano u clipboard!';
 $string['status_copiedrichtext'] = 'Kopirano kao Rich Text!';
@@ -256,12 +258,39 @@ Tema: {topic}
 Ciljna grupa: {audience}
 Ishodi: {outcomes}';
 $string['template_bloom_title'] = 'Pitanja po Blumovoj taksonomiji';
+$string['template_differentiation_prompt'] = 'Osmisli tri verzije iste aktivnosti (podrška, osnovni nivo, proširenje) za:
+Predmet: {subject}
+Tema: {topic}
+Ciljna grupa: {audience}
+Ishodi: {outcomes}
+Cilj učenja neka ostane isti, a menjaj samo podršku i nivo izazova.';
+$string['template_differentiation_title'] = 'Diferencirane aktivnosti';
+$string['template_formative_prompt'] = 'Napiši formativnu proveru od 5 pitanja u različitim formatima, sa ključem odgovora i kratkom napomenom o pogrešnom shvatanju koje svako pitanje otkriva.
+Tema: {topic}
+Ciljna grupa: {audience}
+Ishodi: {outcomes}';
+$string['template_formative_title'] = 'Formativna provera';
+$string['template_homework_prompt'] = 'Predloži tri domaća zadatka od po 15-20 minuta kojima se vežba {topic} za ciljnu grupu: {audience}.
+Za svaki zadatak navedi kriterijume uspeha i procenjeno vreme.
+Ishodi: {outcomes}';
+$string['template_homework_title'] = 'Domaći zadaci';
 $string['template_lessonplan_prompt'] = 'Napravi strukturisanu pripremu za čas od 45 minuta.
 Predmet: {subject}
 Tema: {topic}
 Tip nastave: {style}
 Ishodi: {outcomes}';
 $string['template_lessonplan_title'] = 'Nacrt pripreme za čas';
+$string['template_project_prompt'] = 'Napiši opis projekta namenjen učenicima za predmet {subject}, tema: {topic}.
+Ciljna grupa: {audience}
+Navedi cilj, korake, rezultate koje treba predati, vremenski plan i kako će se ocenjivati u odnosu na ishode: {outcomes}';
+$string['template_project_title'] = 'Opis projekta';
+$string['template_rubric_prompt'] = 'Napravi rubriku za ocenjivanje sa 4 nivoa postignuća i 4-5 kriterijuma za:
+Predmet: {subject}
+Tema: {topic}
+Ciljna grupa: {audience}
+Ishodi: {outcomes}
+Prikaži je kao tabelu i opiši svaki nivo merljivim, vidljivim pokazateljima.';
+$string['template_rubric_title'] = 'Rubrika za ocenjivanje';
 $string['template_socratic_prompt'] = 'Ti si sokratovski tutor. Pomozi korisniku da razume {topic} postavljajući pitanja koja ga vode.
 Kontekst: {subject}';
 $string['template_socratic_title'] = 'Sokratovski tutor';
