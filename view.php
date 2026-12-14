@@ -157,6 +157,7 @@ foreach (ai_client::PROVIDERS as $name) {
         'label' => $configured ? $providernames[$name] :
             get_string('provider_notconfigured', 'tiny_aipromptgen', $providernames[$name]),
         'selected' => $name === $defaultprovider,
+        'configured' => $configured,
     ];
 }
 

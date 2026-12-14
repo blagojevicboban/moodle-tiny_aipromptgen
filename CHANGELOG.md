@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [2.3.1] - 2026-12-14
+### Fixed
+- Send to AI is turned off when the chosen provider is not configured; the check looked for a mark that the provider list no longer shows.
+
 ## [2.3.0] - 2026-12-14
 ### Added
 - Saved prompts: every prompt sent to an AI provider is kept with its response (50 per course, 90 days by default). A panel on the prompt page reuses a prompt, shows its response or deletes it; only the teacher who sent it can see it.
