@@ -1,5 +1,7 @@
 # Tiny AI Prompt Generator (TinyMCE Plugin)
 
+**Website:** [AIPromptGen on CodeLab Edu](https://codelabedu.com/) · [free question packs](https://codelabedu.com/packs)
+
 [![Moodle Plugin CI](https://github.com/blagojevicboban/moodle-tiny_aipromptgen/actions/workflows/ci.yml/badge.svg)](https://github.com/blagojevicboban/moodle-tiny_aipromptgen/actions/workflows/ci.yml)
 
 https://moodle.org/plugins/tiny_aipromptgen
